@@ -19,7 +19,7 @@
 <script src="hints.js?v=1"></script>
 <script src="themes.js?v=2"></script>
 <style>
-@font-face{font-family:Limelight;src:url(fonts/limelight.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Shrikhand;src:url(fonts/shrikhand.woff2) format("woff2");font-display:swap}
 @font-face{font-family:Barlow;font-weight:600;src:url(fonts/barlow-600-normal.woff2) format("woff2");font-display:swap}
 @font-face{font-family:Barlow;font-weight:700;src:url(fonts/barlow-700-normal.woff2) format("woff2");font-display:swap}
 @font-face{font-family:Barlow;font-weight:800;font-style:italic;src:url(fonts/barlow-800-italic.woff2) format("woff2");font-display:swap}
@@ -37,14 +37,14 @@ main>*{flex:none}
 .top button{pointer-events:auto;width:48px;height:48px;filter:drop-shadow(0 1px 4px #000)}
 
 /* The look of each machine: its letters and its metal. The first is Grand Arena. */
-:root{--hi:#ffe9b4;--metal:linear-gradient(#ffe9b4,#dba94c);--title:400 10px Limelight,serif;--face:700 10px Josefin,sans-serif;--fk:1.06;--stroke:0;--drop:.2em;--wide:.82em;--given:#17110a;--carve:none;--mine:#eafff6;--mineshade:none;--mineglow:#1fd39b77;--minebg:linear-gradient(#1b9a75,#0a5a44);
+:root{--hi:#ffe9b4;--metal:linear-gradient(#ffe9b4,#dba94c);--title:400 10px Shrikhand,serif;--face:700 10px Josefin,sans-serif;--fk:1.06;--stroke:0;--drop:.2em;--wide:.82em;--given:#17110a;--carve:none;--mine:#eafff6;--mineshade:none;--mineglow:#1fd39b77;--minebg:linear-gradient(#1b9a75,#0a5a44);
   --spinc:#ffe9bd;--ledc:#ffdf9c;--clock:#fff4d6;--clockglow:#ffb84a99;--youink:var(--ink);--youshade:0 2px 6px #000a}
-:root[data-machine=arena]{--bg:#05070f;--card:#121730;--on:#1d2550;--btn:#1a2145;--soft:#bcc6e6;--gold:#d8ff3e;--main:#d8ff3e;--mainink:#0a0f2a;--hi:#eeffa6;--metal:linear-gradient(#ecff9a,#b6e21c);--title:var(--face);--drop:0;--face:italic 800 10px Barlow,sans-serif;--fk:1.13;--ts:1.3;--stroke:0;--wide:.86em;--given:#0a0f2a;--mine:#0c1a02;--mineglow:#c9ff3a77;--minebg:linear-gradient(#d8ff3e,#93bd10);
+:root[data-machine=arena]{--bg:#05070f;--card:#121730;--on:#1d2550;--btn:#1a2145;--soft:#bcc6e6;--gold:#d8ff3e;--main:#d8ff3e;--mainink:#0a0f2a;--hi:#eeffa6;--metal:linear-gradient(#ecff9a,#b6e21c);--drop:0;--face:italic 800 10px Barlow,sans-serif;--fk:1.13;--stroke:0;--wide:.86em;--given:#0a0f2a;--mine:#0c1a02;--mineglow:#c9ff3a77;--minebg:linear-gradient(#d8ff3e,#93bd10);
   --spinc:#e8edff;--ledc:#d8ff3e;--clock:#fff;--clockglow:#6f8dffcc;--youink:#0c1a02;--youshade:none}
 :root[data-machine=arena] .top button{width:44px;height:44px;margin:2px;background:#05070fcc}
-:root[data-machine=runes]{--bg:#07080b;--card:#171a20;--on:#262b34;--btn:#20242c;--soft:#c2c8d0;--gold:#ffb98a;--main:#ffb98a;--mainink:#1c0d05;--hi:#ffd9bb;--metal:linear-gradient(#ffd9bb,#e2803c);--title:var(--face);--drop:0;--face:900 10px Cinzel,serif;--fk:.8;--ts:.82;--stroke:0;--wide:.76em;--given:#1b1816;--carve:0 .022em 0 #ffffff80,0 -.012em 0 #000;--mine:#fff0df;--mineshade:0 0 .1em #ff7a2b,0 0 .28em #ff4d00,0 .02em .06em #300a00;--mineglow:#ff6a1a88;--minebg:linear-gradient(#a8431a,#4b1705);
+:root[data-machine=runes]{--bg:#07080b;--card:#171a20;--on:#262b34;--btn:#20242c;--soft:#c2c8d0;--gold:#ffb98a;--main:#ffb98a;--mainink:#1c0d05;--hi:#ffd9bb;--metal:linear-gradient(#ffd9bb,#e2803c);--drop:0;--face:900 10px Cinzel,serif;--fk:.8;--stroke:0;--wide:.76em;--given:#1b1816;--carve:0 .022em 0 #ffffff80,0 -.012em 0 #000;--mine:#fff0df;--mineshade:0 0 .1em #ff7a2b,0 0 .28em #ff4d00,0 .02em .06em #300a00;--mineglow:#ff6a1a88;--minebg:linear-gradient(#a8431a,#4b1705);
   --spinc:#cdd8e4;--ledc:#ffc8a0;--clock:#ffd9bb;--clockglow:#ff6a18cc}
-:root[data-machine=vault]{--bg:#08090a;--card:#191c1f;--on:#2a2f33;--btn:#23272b;--soft:#c4ccd2;--gold:#ffb648;--main:#ffb648;--mainink:#1a1003;--hi:#ffdca6;--metal:linear-gradient(#ffdca6,#de8f20);--title:var(--face);--drop:0;--face:700 10px Saira,sans-serif;--fk:1.02;--ts:1.3;--stroke:0;--wide:.9em;--given:#14191c;--mine:#2b1500;--mineglow:#ffa53277;--minebg:linear-gradient(#ffb648,#b9690a);
+:root[data-machine=vault]{--bg:#08090a;--card:#191c1f;--on:#2a2f33;--btn:#23272b;--soft:#c4ccd2;--gold:#ffb648;--main:#ffb648;--mainink:#1a1003;--hi:#ffdca6;--metal:linear-gradient(#ffdca6,#de8f20);--drop:0;--face:700 10px Saira,sans-serif;--fk:1.02;--stroke:0;--wide:.9em;--given:#14191c;--mine:#2b1500;--mineglow:#ffa53277;--minebg:linear-gradient(#ffb648,#b9690a);
   --spinc:#e2eaef;--ledc:#ffcf8a;--clock:#ffcb80;--clockglow:#ff9a2099}
 
 /* The machine: rendered pictures, with everything that moves on top. */
@@ -165,7 +165,7 @@ main>*{flex:none}
 
 #cover{position:relative;flex:1 0 auto!important;display:flex;flex-direction:column;align-items:center;justify-content:space-evenly;padding:calc(env(safe-area-inset-top) + 14px) 0 calc(env(safe-area-inset-bottom) + 18px);overflow:hidden;
   --u:calc(min(100vw,500px,(100dvh - 210px)*1.05)/390)}
-#cover h1{margin:0;font:var(--title);font-size:calc(min(100vw,500px)*.172*var(--ts,1));line-height:1;white-space:nowrap;background:var(--metal);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 22px var(--clockglow)) drop-shadow(0 3px 4px #000);animation:rise .8s .1s backwards cubic-bezier(.2,.9,.3,1);position:relative;z-index:1}
+#cover h1{margin:0;font:var(--title);font-size:calc(min(100vw,500px)*.152*var(--ts,1));line-height:1;white-space:nowrap;background:var(--metal);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 22px var(--clockglow)) drop-shadow(0 3px 4px #000);animation:rise .8s .1s backwards cubic-bezier(.2,.9,.3,1);position:relative;z-index:1}
 #cover .mach{display:block;height:calc(384*var(--u));margin:0}
 #cover .in{left:0;top:calc(-138*var(--u));width:100%;height:calc(508*var(--u))}
 #cover .in>*,#cover .reel{position:absolute;display:block}
@@ -223,6 +223,12 @@ main>*{flex:none}
 #namer p{margin:0 0 4px;color:var(--soft);font-size:17px}
 #namer .item{justify-content:center;margin:8px 0 0}
 .seg button{min-height:44px;padding:0 4px;border-radius:12px;font-size:19px;font-weight:700;color:var(--soft);white-space:nowrap}
+#splash .seg button,.go button{font-family:Shrikhand,serif;font-weight:400}
+#splash .seg button{font-size:min(16.5px,3.8vw)}
+.go.home button{font-size:min(19px,4.7vw)}
+@media (max-width:380px){#splash h1{font-size:11.2vw}}
+#splash #pickers,#splash #pickers button,.go.home button{text-transform:capitalize}
+#rankcard .who{text-transform:none;quotes:none}
 .seg button[aria-pressed=true]{background:var(--metal);color:var(--mainink);box-shadow:inset 0 1.5px 0 #fff9}
 #machines{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:10px}
 #machines button{position:relative;padding:4px 4px 7px;border-radius:14px;background:#14110e;box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--gold) 20%,#0000);font-size:15px;line-height:1.1;font-weight:700;color:var(--soft)}
@@ -1812,6 +1818,7 @@ function draw() {
   $('pause').hidden = !play || racing();
   $('reels').classList.toggle('picking', play && r.nudging);
   document.body.classList.toggle('paused', phase === 'count' || play && covered());
+  $('go').classList.toggle('home', phase === 'home');
   const on = play && {freeze: r.frozen > 0, slow: r.slow > 0, double: r.double, nudge: r.nudging, shield: r.shield};
   for (const p in POWERS) {
     const b = $('p-' + p);
@@ -2157,7 +2164,7 @@ function drawRank() {
   const on = save.mode === 'ranked', t = tierOf(rank.p), next = TIERS[t.i + 1], n = rank.waiting.length;
   $('rankbox').hidden = !on;
   if (!on) return;
-  $('rankcard').innerHTML = `${badge(t)}<span><b>${t.name}</b>${rank.id ? `${esc(rank.name)}, ${rank.w} ${rank.w === 1 ? 'win' : 'wins'}, ${rank.l} ${rank.l === 1 ? 'loss' : 'losses'}` : 'Win to climb the tiers'}</span><em>${rank.p.toLocaleString()}</em>` +
+  $('rankcard').innerHTML = `${badge(t)}<span><b>${t.name}</b>${rank.id ? `<q class="who">${esc(rank.name)}</q>, ${rank.w} ${rank.w === 1 ? 'win' : 'wins'}, ${rank.l} ${rank.l === 1 ? 'loss' : 'losses'}` : 'Win to climb the tiers'}</span><em>${rank.p.toLocaleString()}</em>` +
     `<div class="bar"><i style="width:${next ? Math.round((rank.p - t.from) / (next.from - t.from) * 100) : 100}%;background:${t.color}"></i></div><small>${next ? `${(next.from - rank.p).toLocaleString()} points to ${next.name}` : 'The top tier'}</small>`;
   $('rename').hidden = !rank.id;
   $('about').textContent = linked ? `${linked.x.an} sent you a ranked game.` : n ? `${n} ${n === 1 ? 'game is' : 'games are'} waiting for an opponent.` : 'A win is +100, and a loss is -25.';
@@ -2313,7 +2320,7 @@ setTimeout(lookRanked, 1500);
 requestAnimationFrame(now => { before = now; tick(now); });
 
 // ---- Updates. Phones keep old copies of a page, so check for a newer one and load it.
-const BUILD = 22; // Raise this with every change.
+const BUILD = 23; // Raise this with every change.
 let checked = 0;
 async function update() {
   if (Date.now() - checked < 60000) return;
