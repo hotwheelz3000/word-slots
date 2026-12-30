@@ -414,8 +414,6 @@ main>:not(#stage,#cover,#splash,.top),#splash>:not(#hero),dialog{zoom:var(--z,1)
     <button class="item" id="help">How to play</button>
     <button class="item" id="telling">Send feedback</button>
     <label class="item">Sound <input type="checkbox" id="sound"></label>
-    <a class="item" href="../tic-tac-toe-app/">Play Tic Tac Toe</a>
-    <a class="item" href="../tic-tac-toe-app/four/">Play Four in a Row</a>
     <button class="done" id="close">Close</button>
   </dialog>
   <dialog id="how" aria-labelledby="hh">
@@ -2315,7 +2313,7 @@ setTimeout(lookRanked, 1500);
 requestAnimationFrame(now => { before = now; tick(now); });
 
 // ---- Updates. Phones keep old copies of a page, so check for a newer one and load it.
-const BUILD = 21; // Raise this with every change.
+const BUILD = 22; // Raise this with every change.
 let checked = 0;
 async function update() {
   if (Date.now() - checked < 60000) return;
