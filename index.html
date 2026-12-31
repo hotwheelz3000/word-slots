@@ -175,7 +175,7 @@ main>*{flex:none}
 #cover .art{animation:lights 1.5s}
 #cover .in{mask-image:linear-gradient(#0000 calc(139*var(--u)),#000 calc(152*var(--u)))}
 @keyframes haze{0%,45%{opacity:.1}}
-#back{position:absolute;inset:-60px;background:var(--haze) 50% 40%/cover;animation:haze 1.5s;mask-image:linear-gradient(#0009,#000 45%,#000 60%,#0003)}
+#back{position:absolute;inset:-60px;background:none;animation:haze 1.5s;mask-image:linear-gradient(#0009,#000 45%,#000 60%,#0003)}
 #cover .drum{animation:lights 1.5s}
 #cover .lit{animation:bulbs 1.5s}
 #cover .beam{opacity:.38;animation:sweep 3.4s ease-in-out infinite alternate}
@@ -296,7 +296,7 @@ main>*{flex:none}
 @media (min-width:900px) and (min-height:600px){
 :root[data-theme]{--side:400px;--u:calc(min(100vw - var(--side) - 110px,(100dvh - 20px)*.76)/390)}
 main{max-width:none;overflow:clip;isolation:isolate;display:grid;grid-template-columns:auto var(--side);grid-template-rows:1fr repeat(6,auto) 1fr;justify-content:center;column-gap:clamp(30px,5vw,90px)}
-main::before{content:"";position:fixed;inset:-80px;z-index:-1;background:var(--haze) 50% 42%/cover;opacity:.65}
+main::before{content:"";position:fixed;inset:-80px;z-index:-1;}
 main>*,#splash>*{grid-column:2;min-width:0}
 .top{grid-column:auto;padding:12px 18px}
 #stage,#splash>#hero{grid-column:1;grid-row:1/-1;align-self:center;margin:0}
@@ -360,6 +360,68 @@ main>:not(#stage,#cover,#splash,.top),#splash>:not(#hero),dialog{zoom:var(--z,1)
 }
 @media (min-width:900px) and (min-height:600px) and (pointer:fine) and (any-pointer:fine){.keys{display:none!important}}
 @media (min-width:900px) and (min-height:600px) and (any-pointer:coarse){.keys:not([hidden]){display:flex!important}.keys:not([hidden])~#typing{display:none}}
+/* The casino: the room behind the machine, felt with gold trim, chips, ivory keys and red buttons. */
+:root[data-theme]{--bg:#140306;--card:#0c4029;--on:#0e4a30;--btn:#0a3322;--soft:#f0dcae;--gold:#ffd77a;--main:#ffd77a;--mainink:#4a0610;--rim:#e9b64f;--v2:#22040a;--felt1:#12603f;--felt2:#07301f;--felt:linear-gradient(var(--felt1),var(--felt2));--bar:linear-gradient(#fff3bf,#ffcf57 48%,#d9942a 52%,#f7c65a);--metal:var(--bar)}
+:root[data-machine=arena]{--bg:#060922;--card:#16205f;--on:#1c2873;--btn:#121a4e;--v2:#060a26;--felt1:#23308a;--felt2:#0c1140}
+:root[data-machine=runes]{--bg:#180604;--card:#451710;--on:#521c13;--btn:#38120c;--v2:#1e0703;--felt1:#5a1d10;--felt2:#260a06}
+:root[data-machine=vault]{--bg:#041009;--card:#23272b;--on:#2c3136;--btn:#1c2023;--v2:#03150d;--felt1:#2b2f33;--felt2:#101214}
+main{isolation:isolate}
+main::before{content:"";position:fixed;inset:0;height:100lvh;z-index:-1;opacity:1;background:linear-gradient(color-mix(in srgb,var(--v2) 25%,#0000),#0000 30%,#0000 60%,#0006),var(--room) 50% 50%/cover;pointer-events:none}
+main:has(#splash:not([hidden]))::before,#game.end::before{background:linear-gradient(color-mix(in srgb,var(--v2) 30%,#0000),color-mix(in srgb,var(--v2) 66%,#0000) 35%,color-mix(in srgb,var(--v2) 50%,#0000)),var(--room) 50% 50%/cover}
+#back,#cover .beam,.end .beam{display:none}
+.top button,:root[data-machine=arena] .top button{width:44px;height:44px;margin:2px;border-radius:50%;background:#0008;filter:none}
+/* The machine is cut out, so nothing has to fade its edges. Only --cut still hides the lights that went out. */
+#stage .art,#hero .art,#cover .art{mask-image:none}
+#stage .lit,#hero .lit,#cover .lit{-webkit-mask-image:linear-gradient(90deg,#0000 var(--cut),#000 calc(var(--cut) + 1.6%));mask-image:linear-gradient(90deg,#0000 var(--cut),#000 calc(var(--cut) + 1.6%))}
+#hero .in,#cover .in{-webkit-mask-image:linear-gradient(#0000 calc(139*var(--u)),#000 calc(150*var(--u)));mask-image:linear-gradient(#0000 calc(139*var(--u)),#000 calc(150*var(--u)))}
+#stage::before{content:"";position:absolute;left:0;right:0;top:calc(490*var(--u));height:calc(44*var(--u));background:radial-gradient(50% 50%,#000e,#0000)}
+.end #stage::before{display:none}
+#splash h1,#cover h1{padding:0 .1em .08em;background:linear-gradient(#fff6cf,#ffd15c 45%,#c7811d 56%,#ffe79a);-webkit-background-clip:text;background-clip:text;color:#0000;text-shadow:none;filter:drop-shadow(0 .04em 0 #6b0710) drop-shadow(0 .03em 0 #3a0207) drop-shadow(0 0 14px #ffb03a88)}
+.seg,#rankcard,#missed,.ranks button{background:var(--felt);box-shadow:inset 0 0 0 2px var(--rim),inset 0 0 0 4px #0006,inset 0 6px 14px #0007,0 4px 10px #0006}
+.seg button{color:#fff1cc}
+.seg button[aria-pressed=true]{background:var(--bar);color:var(--mainink);box-shadow:inset 0 0 0 1.5px #fff6d5aa,0 2px 6px #0008}
+#missed,.ranks button{color:#fff1cc}
+#machines button{background:linear-gradient(#fffdf4,#e9dcbb);color:#2a0a0a;box-shadow:0 0 0 1.5px #b9862f,0 4px 9px #0008}
+#machines button[aria-pressed=true]{color:#a30f1e;box-shadow:0 0 0 3.5px var(--rim),0 0 18px #ffc24aaa}
+#about,#typing{width:fit-content;max-width:100%;margin-inline:auto;padding:3px 12px;border-radius:10px;background:#0009;color:var(--soft)}
+#about:empty{display:none}
+.powers button{height:54px;border-radius:28px;background:var(--felt);color:#fff1cc;box-shadow:inset 0 0 0 2px var(--rim),0 4px 10px #0008}
+.powers button.on{background:var(--bar)}
+.powers button:disabled{opacity:1;filter:brightness(.45) saturate(.5)}
+.powers button.on:disabled{filter:none}
+.powers svg.i,#p-freeze svg.i,#p-nudge svg.i,.powers button.on svg.i{--chip:#b5121f;width:42px;height:42px;padding:10px;box-sizing:border-box;border-radius:50%;color:#fff!important;background:radial-gradient(var(--chip) 0 54%,#fff 55% 58%,#0000 59%),repeating-conic-gradient(#fff 0 22deg,var(--chip) 22deg 60deg);box-shadow:0 2px 4px #000a}
+#p-freeze svg.i,#p-nudge svg.i{--chip:#14489e}
+.keys button span{background:linear-gradient(#fffdf5,#e8d9b4);color:#7c0c18;font-weight:800;box-shadow:inset 0 1px 0 #fff,inset 0 -3px 0 #c3a76a,0 3px 5px #0009}
+.keys button:active span{background:var(--bar)}
+#panel h2,dialog>h2,#how h2{font:400 30px/1.15 Shrikhand,serif;font-style:normal;color:var(--gold);text-shadow:0 2px 0 #4a0008,0 0 12px #000}
+#how h2{font-size:24px}
+#panel p,#tellend{color:#fff1cc;text-shadow:0 1px 4px #000,0 0 10px #000}
+#panel li,.steps li,.rules li,#places li{background:var(--felt);box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--rim) 70%,#0000)}
+#panel .total,#places .me,#prize,#note{background:var(--bar);color:var(--mainink)}
+#places .none{background:none;box-shadow:none}
+.rules li>b.g{background:var(--minebg)}
+dialog{box-shadow:inset 0 0 0 2px var(--rim),0 20px 60px #000}
+dialog .item{color:var(--ink)}
+#nick,#tell textarea{background:#0009;box-shadow:inset 0 0 0 1.5px var(--rim)}
+#how>.done,dialog .done{font-family:Shrikhand,serif;font-weight:400;border-radius:28px;background:linear-gradient(#ff6a5c,#d3131f 46%,#9c0712 54%,#c81a24);color:#fff4d0;text-shadow:0 2px 2px #4a0008}
+dialog .done{box-shadow:inset 0 2px 1px #ffffff8c,inset 0 0 0 2.5px var(--rim)}
+#how>.done{box-shadow:inset 0 2px 1px #ffffff8c,inset 0 0 0 2.5px var(--rim),0 0 0 12px var(--bg)}
+.go{position:relative;padding-top:24px;background:none}
+.go:not(:has(#react:not([hidden])))::before{content:"";position:absolute;left:16px;right:16px;top:5px;height:12px;background:radial-gradient(circle,#fffbe0 0 2px,#ffc84a 3px,#ff9a1f66 4.5px,#0000 6px) 50% 0/18px 12px round}
+main:has(.won:not(.calm)) .go::before{animation:blink .32s steps(2,jump-none) infinite alternate}
+@keyframes blink{from{opacity:.3}}
+.lite .go::before{animation:none!important}
+.go button{border-radius:28px;background:linear-gradient(#ff6a5c,#d3131f 46%,#9c0712 54%,#c81a24);color:#fff4d0;text-shadow:0 2px 2px #4a0008;box-shadow:inset 0 2px 1px #ffffff8c,0 0 0 3px var(--rim),0 0 0 5px #6d4310,0 7px 14px #000a}
+.go .b2{background:linear-gradient(#4b4642,#17130f 46%,#060504 54%,#241e18);color:#fff4d0;box-shadow:inset 0 2px 1px #ffffff55,0 0 0 3px var(--rim),0 0 0 5px #6d4310,0 7px 14px #000a}
+#react button{border-radius:20px;background:var(--felt);box-shadow:inset 0 0 0 2px var(--rim);text-shadow:none}
+@media (max-height:760px){.go{padding-top:20px}}
+@media (prefers-reduced-motion:reduce){.go::before{animation:none!important}}
+@media (min-width:900px) and (min-height:600px){
+main::before{background:linear-gradient(color-mix(in srgb,var(--v2) 25%,#0000),#0000 30%,#0000 60%,#0006),linear-gradient(90deg,#0000 45%,color-mix(in srgb,var(--v2) 62%,#0000) 62%),var(--room) 50% 50%/cover}
+.powers button{height:64px}
+#panel h2{font-size:40px}
+#how h2{font-size:26px}
+}
 </style>
 </head>
 <body>
@@ -563,12 +625,12 @@ const bestFor = (level, calm) => calm ? level + '-calm' : level; // Where a best
 const keep = () => store('slots', save);
 const owned = id => save.total >= MACHINES[id].need;
 if (!MACHINES[save.machine] || !owned(save.machine)) save.machine = 'grand';
-const art = (file, id = save.machine) => `art/${id === 'grand' ? '' : id + '/'}${file}.webp?v=1`;
+const art = (file, id = save.machine) => `art/${id === 'grand' ? '' : id + '/'}${file}.webp?v=2`;
 /// Puts the chosen machine on the screen.
 function skin() {
   document.documentElement.dataset.machine = save.machine;
   document.documentElement.style.setProperty('--lit', `url(${art('lit')})`);
-  document.documentElement.style.setProperty('--haze', `url(${art('haze').replace('v=1', 'v=2')})`);
+  document.documentElement.style.setProperty('--room', `url(${art('room')})`);
   document.querySelectorAll('.art').forEach(e => { e.src = art('base'); });
   dress($('heroReels'), $('heroDrum'), 4);
   dress($('coverReels'), $('coverDrum'), 4);
@@ -2320,7 +2382,7 @@ setTimeout(lookRanked, 1500);
 requestAnimationFrame(now => { before = now; tick(now); });
 
 // ---- Updates. Phones keep old copies of a page, so check for a newer one and load it.
-const BUILD = 23; // Raise this with every change.
+const BUILD = 24; // Raise this with every change.
 let checked = 0;
 async function update() {
   if (Date.now() - checked < 60000) return;
